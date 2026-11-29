@@ -116,3 +116,13 @@ variable "grafana_cloud" {
     loki_user = string
   })
 }
+
+variable "archive_reader_account_ids" {
+  description = "AWS accounts that may read the archive's wikipedia/ prefix, and nothing else. Account ids, so set in terraform.tfvars and the TF_ARCHIVE_READER_ACCOUNT_IDS secret (a JSON list), never in git."
+  type        = list(string)
+
+  validation {
+    condition     = alltrue([for id in var.archive_reader_account_ids : can(regex("^[0-9]{12}$", id))])
+    error_message = "archive_reader_account_ids must be 12-digit AWS account ids."
+  }
+}
