@@ -99,6 +99,7 @@ jobs:
       TF_VAR_budget_email: ${{ secrets.TF_BUDGET_EMAIL }}
       TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}   # holds the account ID, so a secret: GitHub masks secrets in logs
       TF_VAR_state_bucket: ${{ secrets.TF_STATE_BUCKET }}
+      TF_VAR_archive_reader_account_ids: ${{ secrets.TF_ARCHIVE_READER_ACCOUNT_IDS }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -137,6 +138,7 @@ jobs:
       TF_VAR_budget_email: ${{ secrets.TF_BUDGET_EMAIL }}
       TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}   # holds the account ID, so a secret: GitHub masks secrets in logs
       TF_VAR_state_bucket: ${{ secrets.TF_STATE_BUCKET }}
+      TF_VAR_archive_reader_account_ids: ${{ secrets.TF_ARCHIVE_READER_ACCOUNT_IDS }}
       APPROVED: ${{ needs.infra-plan.outputs.digest }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

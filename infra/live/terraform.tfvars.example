@@ -11,3 +11,6 @@ grafana_cloud = {
   loki_url  = "https://logs-prod-NNN.grafana.net/loki/api/v1/push"
   loki_user = "1234567"
 }
+
+# Other AWS accounts that may read the archive's wikipedia/ prefix (read-only). [] for none.
+archive_reader_account_ids = []
