@@ -9,26 +9,20 @@ Everything in AWS is Terraform, apart from the one-time account setup below. Two
 
 Region `eu-west-1`. Every resource is tagged `project=livedemos` and `stack` (`bootstrap` or `live`). Terraform's version is pinned in `.terraform-version`; CI uses it too.
 
-`live/` holds:
+`live/` holds what's left since the demos went offline on 7 December 2026 ([ADR 0011](../docs/adr/0011-retire-the-live-deployment.md)). The host, network, CloudFront, SSM settings and GitHub roles are gone. Their code is in git history.
 
 | File | What |
 |---|---|
 | `budget.tf` | Monthly budget, emails at 80% actual and 100% forecast |
-| `network.tf` | VPC, three public subnets (one per zone), no NAT gateway. Port 80 open to CloudFront's address ranges only |
-| `host.tf`, `user-data.sh.tftpl` | An Auto Scaling Group of one host (t4g.small, c6g.medium or c7g.medium: arm64, 2 GB, Amazon Linux 2023), IMDSv2 only, encrypted 16 GB disk, no SSH key. A launch hook keeps a new host out of service until it has restored itself and is live; then it takes the Elastic IP ([ADR 0010](../docs/adr/0010-spot-host-in-an-auto-scaling-group.md)) |
-| `alarms.tf` | Email for every launch and termination in the host group |
-| `ci.tf` | GitHub OIDC roles for Terraform: a read-only plan role for pull requests, and an apply role that only the protected `infra` environment can use |
-| `secrets.tf` | Generated passwords and settings in SSM Parameter Store |
-| `storage.tf` | Private buckets for the fallback snapshot and the archive |
-| `cdn.tf` | CloudFront: 1 s cache on `live.json`, S3 failover, a secret header the api checks |
-| `deploy.tf` | GitHub OIDC and a deploy role that can only run the deploy script on this one host |
+| `storage.tf` | The Parquet archive and the last fallback snapshot, both private |
 
-Two modules, in `modules/`:
+One module, in `modules/`:
 
 | Module | What |
 |---|---|
 | `private-bucket` | A private, encrypted S3 bucket that refuses plain HTTP, with optional versioning and lifecycle rules |
-| `github-oidc-role` | A role only the given GitHub Actions subjects can assume, with an OIDC token. The plan, apply and deploy roles |
+
+There's no deploy and no CI plan any more. Change `live/` from your laptop: `make tf-plan`, read it, then `make tf-apply`.
 
 CI runs `terraform fmt`, `validate`, `tflint` (AWS ruleset) and `trivy config`. A trivy finding that's a cost choice is skipped where it fires, with the reason.
 

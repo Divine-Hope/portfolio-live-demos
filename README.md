@@ -10,9 +10,7 @@ First up: what's being edited on English, Portuguese and German Wikipedia, right
 
 *The widget on production data, 8 October 2026, 22:40 UTC.*
 
-- **See it live:** [divinehope.dev/live-demos](https://divinehope.dev/live-demos/), the widget inside a demo host app, with "Query it" (ask the database a question) and the Ops tab (lag, freshness SLO, cost).
-- **Or call the API:** [`/v1/wikipedia/live.json`](https://d1ij81u3v32tos.cloudfront.net/v1/wikipedia/live.json). A [Postman collection](docs/postman/livedemos.postman_collection.json) covers every public endpoint.
-- **Running in AWS since 5 October 2026**, from one small host that replaces itself if it's lost.
+**Offline since 7 December 2026.** It ran in AWS from 5 October to 7 December 2026. Hardly anyone used it, so I stopped paying for it ([ADR 0011](docs/adr/0011-retire-the-live-deployment.md)). Everything below still runs on a laptop with `make up-offline`, and the archive it wrote is kept.
 
 ## What's interesting in here
 

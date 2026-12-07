@@ -2,31 +2,11 @@ locals {
   bucket_suffix = "${local.account_id}-${var.region}"
 }
 
-# The last good live.json, written by the api every 60 s. CloudFront serves it when
-# the host is down, so the widget shows "Paused" instead of an error.
+# The last live.json the api wrote before the demos were retired (one small file). Kept,
+# like the archive: nothing serves it now.
 module "snapshots" {
-  source           = "../modules/private-bucket"
-  name             = "${var.project}-snapshots-${local.bucket_suffix}"
-  policy_documents = [data.aws_iam_policy_document.snapshots_cloudfront.json]
-}
-
-data "aws_iam_policy_document" "snapshots_cloudfront" {
-  statement {
-    sid       = "CloudFrontReadsSnapshots"
-    actions   = ["s3:GetObject"]
-    resources = ["${module.snapshots.arn}/*"]
-
-    principals {
-      type        = "Service"
-      identifiers = ["cloudfront.amazonaws.com"]
-    }
-
-    condition {
-      test     = "StringEquals"
-      variable = "AWS:SourceArn"
-      values   = [aws_cloudfront_distribution.api.arn]
-    }
-  }
+  source = "../modules/private-bucket"
+  name   = "${var.project}-snapshots-${local.bucket_suffix}"
 }
 
 # Hourly Parquet files. Older files move to cheaper storage classes on their own. A
