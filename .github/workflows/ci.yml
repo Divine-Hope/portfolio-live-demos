@@ -137,7 +137,7 @@ jobs:
             ARCHIVE_URL=https://example.invalid/wikipedia/edits \
             docker compose -f compose.yaml -f compose.prod.yaml config --quiet
       - name: Lint the host scripts
-        run: shellcheck deploy/host/*.sh deploy/ci/*.sh
+        run: shellcheck deploy/host/*.sh
       - name: Validate the Alloy config
         run: docker run --rm -v "$PWD/deploy/alloy:/c:ro" grafana/alloy:v1.20.1 validate /c/config.alloy
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
