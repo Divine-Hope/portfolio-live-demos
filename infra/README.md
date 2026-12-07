@@ -9,7 +9,7 @@ Everything in AWS is Terraform, apart from the one-time account setup below. Two
 
 Region `eu-west-1`. Every resource is tagged `project=livedemos` and `stack` (`bootstrap` or `live`). Terraform's version is pinned in `.terraform-version`; CI uses it too.
 
-`live/` holds what's left since the demos went offline on 7 December 2026 ([ADR 0011](../docs/adr/0011-retire-the-live-deployment.md)). The host, network, CloudFront, SSM settings and GitHub roles are gone. Their code is in git history.
+`live/` holds what's left since the demos went offline on 7 December 2026 ([ADR 0011](../docs/adr/0011-retire-the-live-deployment.md)). The host, network, CloudFront, SSM settings and GitHub roles are gone. Their code is kept in [`retired/`](retired/README.md), with how to bring them back.
 
 | File | What |
 |---|---|

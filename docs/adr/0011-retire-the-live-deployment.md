@@ -21,4 +21,4 @@ The code, tests and docs stay, and `make up-offline` still runs the whole stack 
 
 The API URL in older links and screenshots no longer answers.
 
-Bringing it back means restoring the deleted Terraform from git history, re-adding the GitHub OIDC roles and secrets, and applying. A new host restores itself from the archive ([ADR 0010](0010-spot-host-in-an-auto-scaling-group.md)), so the history isn't lost.
+The full stack's code is kept in `infra/retired/` and tagged `live-demos-final`. Bringing it back means copying it into place, setting the GitHub secrets again, and applying ([how](../../infra/retired/README.md)). A new host restores itself from the archive ([ADR 0010](0010-spot-host-in-an-auto-scaling-group.md)), so the history isn't lost.
