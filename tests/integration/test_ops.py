@@ -11,7 +11,9 @@ from tests.integration.conftest import rows
 
 pytestmark = pytest.mark.integration
 
-BASE = datetime(2026, 9, 1, 12, 0, tzinfo=UTC)  # well before anything the view samples
+# A month back: well before anything the view samples, and inside the 90-day TTL, which
+# drops older rows as they're inserted (a fixed date here broke once it was 90 days old).
+BASE = datetime.now(UTC).replace(minute=0, second=0, microsecond=0) - timedelta(days=30)
 
 
 def minute(n: int) -> str:

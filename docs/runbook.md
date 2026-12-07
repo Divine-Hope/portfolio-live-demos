@@ -1,5 +1,7 @@
 # Runbook
 
+> The live deployment was taken down on 7 December 2026 ([ADR 0011](adr/0011-retire-the-live-deployment.md)). This runbook describes how it ran.
+
 Day-to-day operations for the production host. Everything here uses your SSO profile: `aws sso login --sso-session <your session>`, then `export AWS_PROFILE=livedemos`.
 
 ## Get a shell on the host
